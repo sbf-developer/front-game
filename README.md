@@ -4,6 +4,7 @@ A first-person team shooter that runs in the browser. Pick one of five nations a
 
 ![A soldier of Al-Sahra in Nordmark](docs/soldier.jpg)
 ![The bomb is planted](docs/bomb.jpg)
+![Al-Sahra](docs/sahra.jpg)
 
 **Play:** download the folder and open `index.html`. Nothing to install, and no internet needed.
 
