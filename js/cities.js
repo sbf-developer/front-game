@@ -9,7 +9,7 @@ Object.assign(W, (() => {
     // Lay the same streets twice, the second time turned half round, so neither side has the better ground.
     halves(f) { for (const q of [0, 1]) { this.turn = q * PI; f(q); } this.turn = 0; }
     at(x, z, yaw = 0, y = 0) { if (this.turn) { x = -x; z = -z; yaw += PI; } return new W.Build(this.x + x, this.z + z, yaw, this.y + UP + y); }
-    house(x, z, w, d, o = {}) { const b = this.at(x, z, o.yaw || 0, o.y || 0); b.house({ w, d, ...o }); this.houses.push({ b, w, d, n: o.floors ?? 1, h: o.h ?? 3.1 }); return b; }
+    house(x, z, w, d, o = {}) { const b = this.at(x, z, o.yaw || 0, o.y || 0); b.house({ w, d, ...o }); this.houses.push({ b, w, d, n: o.floors ?? 1, h: o.h ?? 3.1, ext: o.ext }); return b; }
     shell(x, z, w, d, o = {}) { const b = this.at(x, z, o.yaw || 0); b.block_({ w, d, ...o }); return b; }
     // A house that works anywhere: doors on every side, two rooms a floor, stairs in a corner.
     // e: side of the stairs (1 east, -1 west), o.top: the stairs go on to a flat roof.
@@ -54,7 +54,7 @@ Object.assign(W, (() => {
     // Many small things: "kind x z yaw(degrees) ...rest"
     set(text) { for (const l of text.trim().split(/\s*[\n;]\s*/)) { const [k, x, z, a = 0, ...r] = l.split(/\s+/); this.b[k](+x, this.lift(+x, +z), +z, a * PI / 180, ...r.map(v => /^[-0-9.x]/.test(v) ? Number(v) : v)); } }
     grove(list) { const k = this.turn ? -1 : 1; for (let [x, z, s = 1] of list) { x *= k; z *= k; this.trees.push({ x: this.x + x, z: this.z + z, y: this.y + UP, s }); } }
-    raise() { if (this.up) return this; this.up = true; const a = performance.now(); plans[this.id](this); W.batch.finish(); for (const f of this.flags) f.town = this.id; this.ms = performance.now() - a; W.emit("raised", this); return this; }
+    raise() { if (this.up) return this; this.up = true; const a = performance.now(); plans[this.id](this); if (W.flora?.plant) { const k = { nord: ["oak", "oak"], jade: ["cherry", "oak"], sahra: ["palm", "palm"], savan: ["acacia", "oak"], selva: ["palm", "fig"] }[this.id]; if (k) this.trees.forEach((q, i) => W.flora.plant(k[i % 3 === 2 ? 1 : 0], q.x, q.z, q.s * .72, q.y + this.lift(q.x - this.x, q.z - this.z))); W.flora.refresh(); } W.batch.finish(); for (const f of this.flags) f.town = this.id; this.ms = performance.now() - a; W.emit("raised", this); return this; }
   }
   const plans = {}, place = (id, f) => plans[id] = f;
   const raise = ids => [].concat(ids).map(k => towns[k].raise());
