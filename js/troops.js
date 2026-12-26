@@ -27,11 +27,11 @@ W.troops = (() => {
   const arms = {}; // gun id -> { lods, hold }
   function plain() { const k = new W.Kit(), L = W.L, d = 0x23262a; k.box(0, .045, -.06, .042, .065, .30, L.METAL, d, { metal: .3 }).box(0, .05, -.34, .036, .045, .28, L.METAL, 0x2b2f2c, { metal: .1 }).box(0, .055, -.56, .016, .016, .18, L.METAL, d).box(0, .03, .19, .036, .09, .22, L.METAL, 0x2b2f2c, { metal: .1 }).box(0, -.05, .005, .030, .10, .045, L.METAL, d, { metal: .1 }).box(0, -.06, -.12, .026, .15, .06, L.METAL, d, { metal: .2 }).box(0, .10, -.04, .02, .035, .06, L.METAL, d, { metal: .2 }); return k; }
   function arm(id) {
-    if (id in arms) return arms[id]; const g = W.guns?.[id], lods = []; let last = null; for (let l = 0; l < 3; l++) { let k = null; try { k = g?.model?.(l) || (g ? null : plain()); } catch (e) { console.warn("troops: " + id, e); } if (k?.p) last = store(k); lods.push(last || (last = store(plain()))); }
+    if (id in arms) return arms[id]; const g = W.guns?.[id], lods = []; let last = null; for (let l = 0; l < 3; l++) { let k = null; try { k = l === 1 ? lods[0] : g?.model?.(l || 1) || (g ? null : plain()); } catch (e) { console.warn("troops: " + id, e); } if (k?.p) last = store(k); else if (k) last = k; lods.push(last || (last = store(plain()))); }
     // Where hands, shoulder and muzzle go; taken from the gun when it says so, else from its shape (barrel along -z, grip at 0,0,0).
     let zmin = 9, zmax = -9; const o0 = lods[0].base; const m = g?.model ? null : 1; { const f = v => (v << 16 >> 16) / 32767 * 2.2; const top = lods[1].base > o0 ? lods[1].base : used; for (let i = o0; i < top; i++) { const z = f(words[i * 8 + 1] & 65535); zmin = min(zmin, z); zmax = max(zmax, z); } }
-    const kind = String(g?.kind || "rifle"), small = /pistol|sidearm|handgun|revolver/.test(kind), tube = /rocket|launcher|bazooka/.test(kind), gr = g?.grip || {}, R = gr.R || gr.right || g?.gripR || [0, -.045, .01], Lh = gr.L || gr.left || g?.gripL || (small ? [.012, -.055, -.005] : [0, .02, max(zmin * .62, -.40)]);
-    texStore.needsUpdate = true; return arms[id] = { id, lods, small, tube, R, L: Lh, zmin, butt: small ? .05 : min(.36, max(.12, zmax)), muzzle: gr.muzzle || g?.muzzle || [0, .055, zmin], reload: g?.reload || 2.4 };
+    const kind = String(g?.kind || "rifle"), small = /pistol|knife|grenade/.test(kind), tube = kind === "rocket", at3 = v => v && (v.isVector3 ? [v.x, v.y, v.z] : v), R = at3(g?.right?.p) || [0, -.045, .01], Lh = at3(g?.left?.p) || (small ? [.012, -.055, -.005] : [0, .02, max(zmin * .62, -.40)]);
+    texStore.needsUpdate = true; return arms[id] = { id, lods, small, tube, R, L: Lh, zmin, one: /knife|grenade/.test(kind), bore: g?.boreY ?? .055, butt: small ? .05 : min(.36, max(.12, zmax)), muzzle: at3(g?.muzzle) || [0, .055, zmin], reload: g?.shells ? 2.4 : g?.reload || 2.4 };
   }
   // ---- Material: W.solidMat's shader with its vertices fetched instead of fed ----
   const texStore = new T.DataTexture(words, 2048, CAP, T.RGBAIntegerFormat, T.UnsignedIntType); texStore.internalFormat = "RGBA32UI"; texStore.minFilter = texStore.magFilter = T.NearestFilter;
@@ -144,8 +144,9 @@ W.troops = (() => {
     }
     // The gun leads, the hands follow. x is his left.
     gw = 0; const bob = moving * (1 - aim * .75) * .012 * mix(1, 2.2, s.run), by = abs(swing) * bob, bx = swing * bob * .8, sho = B.armR * 3, p = s.pitch;
-    if (g.small) { hold(1, sx - .06, sy_ - .20 + by, sz + .34, .12, -.45, 0); hold(s.run, sx - .12, sy_ - .22 + by * 2, sz + .26, .5, .5, 0); hold(aim, sx - .02, sy_ + .075 + sin(p) * .56, sz + cos(p) * .54 - .02, 0, p, 0); }
-    else if (g.tube) { hold(1, sx - .17, sy_ - .02 + by, sz + .22, .06, .30, 0); hold(s.run, sx - .17, sy_ - .05 + by * 2, sz + .22, .15, .55, 0); hold(aim, P[sho] + .035, P[sho + 1] + .055 + sin(p) * .25, P[sho + 2] + .06 + cos(p) * .22, 0, p, 0); }
+    if (g.one) { hold(1, sx - .20 + bx, sy_ - .30 + by, sz + .26, .1, -.2, 0); hold(s.run, sx - .20, sy_ - .24 + by * 3, sz + .24, .2, .3, 0); }
+    else if (g.small) { hold(1, sx - .06, sy_ - .20 + by, sz + .34, .12, -.45, 0); hold(s.run, sx - .12, sy_ - .22 + by * 2, sz + .26, .5, .5, 0); hold(aim, sx - .02, sy_ + .075 + sin(p) * .56, sz + cos(p) * .54 - .02, 0, p, 0); }
+    else if (g.tube) { hold(1, sx - .15, sy_ - .14 + by, sz + .20, .45, .32, 0); hold(s.run, sx - .14, sy_ - .20 + by * 2, sz + .20, .75, .50, .1); hold(aim, P[sho] + .035, P[sho + 1] + .055 + sin(p) * .25, P[sho + 2] + .06 + cos(p) * .22, 0, p, 0); }
     else { hold(1, sx - .10 + bx, sy_ - .22 + by, sz + .20, .62, -.62, .10); hold(s.run, sx - .13 + bx, sy_ - .20 + by * 2, sz + .22, .95, .55, .15); const c = cos(p), n = sin(p), b = g.butt; hold(aim, P[sho] + .052, P[sho + 1] - .008 + n * (b + .03), P[sho + 2] + .062 + c * (b + .02), 0, p, .06); }
     if (kick) { ypr(q0, 0, 0, kick * .05 * (g.small ? 3 : 1)); mul(gunQ, 0, gunQ, 0, q0, 0); turn(a0, 0, gunQ, 0, 0, 0, -kick * .035); for (let k = 0; k < 3; k++) gunP[k] += a0[k]; }
     let lx = g.L[0], ly = g.L[1], lz = g.L[2], under = 1, free = null;
@@ -154,7 +155,7 @@ W.troops = (() => {
     if (th) { hold(smooth(min(at / .15, (.95 - at) / .2)), sx + .16, sy_ - .24, sz + .20, .15, -.9, .2); }
     const X = (o, x, y, z) => { turn(o, 0, gunQ, 0, -x, y, -z); }, put = (S, x, y, z, up, face, px, py, pz) => { X(a0, x, y, z); X(a1, ...up); X(a2, ...face); grasp(S, gunP[0] + a0[0], gunP[1] + a0[1], gunP[2] + a0[2], a1[0], a1[1], a1[2], a2[0], a2[1], a2[2], px, py, pz); };
     if (th) { toss(at / .95, sx, sy_, sz); put("L", g.L[0], g.L[1] - .015, g.L[2], [0, 0, -1], [.5, 1, 0], .5, -1, -.1); }
-    else { put("R", g.R[0], g.R[1], g.R[2], [0, 1, -.22], [-1, 0, 0], -.75, -.75 + .3 * aim, -.35); if (g.small) put("L", g.L[0], g.L[1], g.L[2], [0, 1, -.35], [1, .1, .25], .6, -1, -.2); else put("L", lx, ly - .022, lz, [0, .15, -1], [mix(.8, .45, under), .9, 0], .45, -1, -.12); }
+    else { put("R", g.R[0], g.R[1], g.R[2], [0, 1, -.22], [-1, 0, 0], -.75, -.75 + .3 * aim, -.35); if (g.one) for (const n of [B.armL, B.foreL, B.handL]) { local(n); if (n === B.foreL) child(B.handL); } else if (g.small) put("L", g.L[0], g.L[1], g.L[2], [0, 1, -.35], [1, .1, .25], .6, -1, -.2); else put("L", lx, ly - .022, lz, [0, .15, -1], [mix(.8, .45, under), .9, 0], .45, -1, -.12); }
     // From the figure's axes to the gun's own (barrel along -z).
     q0[0] = 0; q0[1] = 1; q0[2] = 0; q0[3] = 0; mul(G, GUN * 4, gunQ, 0, q0, 0); P.set(gunP, GUN * 3);
   }
