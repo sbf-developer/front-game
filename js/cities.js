@@ -4,10 +4,10 @@
 Object.assign(W, (() => {
   const { L, PI, min, max, abs, floor, hypot, hash, mix, sin, cos } = W, towns = {}, UP = .1;
   class Town {
-    constructor(id, at) { this.id = id; this.name = at.name; this.x = at.at[0]; this.z = at.at[1]; this.y = at.y ?? W.height(this.x, this.z); this.size = at.size; this.flags = []; this.spawns = []; this.lookout = []; this.cover = []; this.trees = []; this.up = false; }
+    constructor(id, at) { this.id = id; this.name = at.name; this.x = at.at[0]; this.z = at.at[1]; this.y = at.y ?? W.height(this.x, this.z); this.size = at.size; this.flags = []; this.spawns = []; this.lookout = []; this.cover = []; this.trees = []; this.houses = []; this.up = false; }
     get b() { return this._b ??= new W.Build(this.x, this.z, 0, this.y + UP); }
     at(x, z, yaw = 0, y = 0) { return new W.Build(this.x + x, this.z + z, yaw, this.y + UP + y); }
-    house(x, z, w, d, o = {}) { const b = this.at(x, z, o.yaw || 0, o.y || 0); b.house({ w, d, ...o }); return b; }
+    house(x, z, w, d, o = {}) { const b = this.at(x, z, o.yaw || 0, o.y || 0); b.house({ w, d, ...o }); this.houses.push({ b, w, d, n: o.floors ?? 1, h: o.h ?? 3.1 }); return b; }
     shell(x, z, w, d, o = {}) { const b = this.at(x, z, o.yaw || 0); b.block_({ w, d, ...o }); return b; }
     // A house that works anywhere: doors on every side, two rooms a floor, stairs in a corner.
     // e: side of the stairs (1 east, -1 west), o.top: the stairs go on to a flat roof.
@@ -25,7 +25,7 @@ Object.assign(W, (() => {
     // Garden or yard wall with a coping. gaps: [[at, width], ...] from the start.
     yard(x0, z0, x1, z1, h, slot, col, gaps = [], cap = 0x5a5f60, arch = false) { this.b.wall(x0, z0, x1, z1, 0, h, { t: .32, slot, col, inSlot: slot, inCol: col, inGlow: 0, inK: 1, bare: true, top: true, open: gaps.map(([at, w = 2, q = 9]) => ({ at, w, y: 0, h: arch ? min(h - .5, 2.7) : q, kind: "hole", arch })) }); const l = hypot(x1 - x0, z1 - z0), yaw = Math.atan2(z0 - z1, x1 - x0); if (cap) { let u = 0; const seg = (a, c) => c - a > .1 && this.b.box(mix(x0, x1, (a + c) / 2 / l), h, mix(z0, z1, (a + c) / 2 / l), c - a, .14, .56, L.TILE, cap, { yaw, solid: false }); if (!arch) for (const [at, w = 2] of [...gaps].sort((a, c) => a[0] - c[0])) { seg(u, at - w / 2); u = at + w / 2; } seg(u, l); } }
     // Wooden house on posts, stairs at both ends, room to walk beneath.
-    stilt(x, z, w, d, col, o = {}) { const y = 2.5, b = this.at(x, z, o.yaw || 0, y); b.house({ w, d, floors: 1, h: 2.9, bay: 2.8, win: [1.1, 1.1, 1], gone: .4, t: .16, doors: { s: [[-w * .25, 1.4]], n: [[w * .25, 1.4]], e: [[0, 1.3]] }, roof: "shed", over: 1, fill: .6, style: { slot: L.PLANK, col, trim: 0xe9e2cc, frame: 0xe4dcc4, inCol: 0xc2b492, floorCol: 0x7a5f42, tile: o.tile ?? 0xa0a49e } });
+    stilt(x, z, w, d, col, o = {}) { const y = 2.5, b = this.at(x, z, o.yaw || 0, y); this.houses.push({ b, w, d, n: 1, h: 2.9 }); b.house({ w, d, floors: 1, h: 2.9, bay: 2.8, win: [1.1, 1.1, 1], gone: .4, t: .16, doors: { s: [[-w * .25, 1.4]], n: [[w * .25, 1.4]], e: [[0, 1.3]] }, roof: "shed", over: 1, fill: .6, style: { slot: L.PLANK, col, trim: 0xe9e2cc, frame: 0xe4dcc4, inCol: 0xc2b492, floorCol: 0x7a5f42, tile: o.tile ?? 0xa0a49e } });
       const g = this.at(x, z, o.yaw || 0); for (const a of [-w / 2 + .3, 0, w / 2 - .3]) for (const c of [-d / 2 + .3, d / 2 - .3]) g.box(a, 0, c, .24, y, .24, L.TIMBER, 0x5e4a35, { skip: "bt" }); for (const e of [-1, 1]) { const X = -e * w * .25, Z = e * (d / 2 + .75); g.box(X * .2, y, Z, w * .82, .15, 1.5, L.PLANK, 0x80664a, { shade: [.8, 1] }); const sx = X * .2 - e * (w * .41 + 3.6); g.stairs(sx, Z, e > 0 ? 1 : 3, 0, y + .15, { run: 3.6, w: 1.4, slot: L.PLANK, col: 0x80664a, rail: true, railCol: 0x5e4a35 }); g.rail(X * .2 - e * w * .4, Z + e * .7, X * .2 + e * w * .4, Z + e * .7, y + .15, { slot: L.TIMBER, col: 0x6b543c }); } return b; }
     // Ground cover, first in the list on top: [x0, z0, x1, z1, layer, colour, rise, shade]
     paint(list) {
