@@ -20,7 +20,7 @@ Object.assign(W, (() => {
     // Turn everything gathered so far into meshes. d: 0 always, 1 middle, 2 near, 3 glass.
     finish() { for (const c of chunks.values()) c.bins.forEach((b, d) => { if (!b.n || c.mesh[d]) return; const m = new T.Mesh(b.geometry(), d === 3 ? W.glassMat : W.solidMat); m.castShadow = d < 1; m.receiveShadow = d < 3; m.matrixAutoUpdate = false; m.renderOrder = d === 3 ? 4 : 0; m.userData.bin = b; b.mesh = m; b.p = b.nr = b.c = b.a = b.u = b.ix = null; c.mesh[d] = m; group.add(m); }); look(true); }
   };
-  let next = 0; function look(now) { if (!now && --next > 0) return; next = 6; const p = W.cam.position, q = W.pace.detail; for (const c of chunks.values()) { const d = hypot(max(0, abs(p.x - (c.a + .5) * SIZE) - SIZE / 2), max(0, abs(p.z - (c.b + .5) * SIZE) - SIZE / 2)), h = abs(p.y - 20) * .5, r = d + max(0, h - 20); const m = c.mesh; if (m[0]) m[0].visible = r < 1100; if (m[1]) m[1].visible = r < 78 * q; if (m[2]) m[2].visible = r < 20 * q; if (m[3]) m[3].visible = r < 130 * q; } }
+  let next = 0; function look(now) { if (!now && --next > 0) return; next = 6; const p = W.cam.position, q = W.pace.detail; for (const c of chunks.values()) { const d = hypot(max(0, abs(p.x - (c.a + .5) * SIZE) - SIZE / 2), max(0, abs(p.z - (c.b + .5) * SIZE) - SIZE / 2)), h = abs(p.y - 20) * .5, r = d + max(0, h - 20); const m = c.mesh; if (m[0]) m[0].visible = r < 620; if (m[1]) m[1].visible = r < 64 * q; if (m[2]) m[2].visible = r < 20 * q; if (m[3]) m[3].visible = r < 130 * q; } }
   W.frame(61, "city", () => look());
 
   const OUT = { shade: 1 };
