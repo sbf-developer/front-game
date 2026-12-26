@@ -3,7 +3,7 @@
 W.place("nord", t => {
   const { L, PI } = W, A = L.ASPHALT, P = L.PAVER, road = 0x77756f, walk = 0xa9a49a, K = .13;
   const std = { bay: 3.3, win: [1.15, 1.55, .9] }, render = (col, tile = 0x86523f, x) => ({ slot: L.STUCCO, col, base: L.STONEWALL, baseCol: 0x9a9284, trim: 0xece6d8, tile, band: true, frame: 0xe8e4da, inCol: 0xd8cdb4, ...x }), brick = (col = 0x8a5f50, tile = 0x4e5054, x) => ({ slot: L.BRICK, col, trim: 0xd8cfbe, tile, lintel: true, band: true, frame: 0xe4dfd2, inCol: 0xc4ccc4, ...x });
-  t.paint([[-15.5, -20.5, 15.5, 20.5, P, 0xb8ab94, K], [-45, -101, -39, 101, A, road], [39, -101, 45, 101, A, road], [-3.2, -101, 3.2, 101, A, road], [-39, 22.5, 39, 27.5, A, road], [-39, -27.5, 39, -22.5, A, road], [-45, 55, 45, 61, A, road], [-45, -61, 45, -55, A, road], [-61, 76, 61, 101, A, 0x7b7973], [-61, -101, 61, -76, A, 0x7b7973], [-61, -8.6, -45, 14, L.STONEWALL, 0x9a9488, K], [45, -14, 61, 8.6, L.STONEWALL, 0x9a9488, K], [-61, -76, 61, 76, P, walk, K], [-82, -101, 82, 101, P, 0x9a958b]]);
+  t.paint([[-15.5, -20.5, 15.5, 20.5, P, 0xb8ab94, K], [-45, -61, -39, 61, A, road], [39, -61, 45, 61, A, road], [-50, 61, -43.6, 101, A, road], [43.6, 61, 50, 101, A, road], [-50, -101, -43.6, -61, A, road], [43.6, -101, 50, -61, A, road], [-3.2, -101, 3.2, 101, A, road], [-39, 22.5, 39, 27.5, A, road], [-39, -27.5, 39, -22.5, A, road], [-45, 55, 45, 61, A, road], [-45, -61, 45, -55, A, road], [-61, 76, 61, 101, A, 0x7b7973], [-61, -101, 61, -76, A, 0x7b7973], [-61, -8.6, -45, 14, L.STONEWALL, 0x9a9488, K], [45, -14, 61, 8.6, L.STONEWALL, 0x9a9488, K], [-61, -76, 61, 76, P, walk, K], [-82, -101, 82, 101, P, 0x9a958b]]);
   t.verge(-82, -101, 82, 101, 0x8d877b, 0x6f6448);
   t.halves(q => {
     const b = t.b;
@@ -18,9 +18,9 @@ W.place("nord", t => {
     // Closed fronts that finish the streets
     const sh = (x, z, w, d, n, col, o = {}) => t.shell(x, z, w, d, { floors: n, bay: 3, roof: "gable", shops: true, style: { slot: o.br ? L.BRICK : L.STUCCO, col, trim: 0xeee8da, tile: o.tile ?? 0x86523f, shutters: o.sh }, ...o });
     sh(-53.7, 43.2, 13, 25, 3, q ? 0xd8cba8 : 0xb7c0b4, { sh: 0x4f6a5a, sides: "esn" }); sh(53.6, 41.2, 12.6, 30, 3, q ? 0x8c6353 : 0xcfa88a, { br: q, sides: "wsn", tile: 0x55585c });
-    sh(-28.5, 68.5, 17, 12, 3, q ? 0xc3ccd2 : 0xd9c08c, { tile: 0x55585c }); sh(-10.5, 68.5, 12, 12, 4, q ? 0xcfa88a : 0x8c6353, { br: !q, bay: 2.7 }); sh(11, 68.5, 12.6, 12, 3, q ? 0xb7c0b4 : 0xc3ccd2, { bay: 2.8 }); sh(28.8, 68.5, 17, 12, 4, q ? 0x7e594c : 0xd8cba8, { br: q, tile: 0x6b4438 });
-    sh(-53.7, 68.5, 13, 13, 3, 0xcdb489, { sides: "esn" }); sh(53.7, 68.5, 13, 13, 4, 0xb4c2c6, { sides: "wsn", tile: 0x6b4438 });
-    for (const [z, n, c, br] of [[10, 5, 0xc9bfa6, 0], [38, 4, 0x8a6454, 1], [64, 5, 0xb9c0ba, 0]]) for (const e of [-1, 1]) t.shell(e * 71, z + (e > 0 ? 3 : 0), 20, 26, { floors: n, bay: 3.2, roof: "gable", axis: 1, sides: "ewsn".replace(z === 64 ? "" : "s", ""), style: { slot: br ? L.BRICK : L.STUCCO, col: c, trim: 0xe6dfd0, tile: 0x55585c } });
+    sh(-31, 68.5, 21, 12, 3, q ? 0xc3ccd2 : 0xd9c08c, { tile: 0x55585c }); sh(-10.5, 68.5, 12, 12, 4, q ? 0xcfa88a : 0x8c6353, { br: !q, bay: 2.7 }); sh(11, 68.5, 12.6, 12, 3, q ? 0xb7c0b4 : 0xc3ccd2, { bay: 2.8 }); sh(31, 68.5, 21, 12, 4, q ? 0x7e594c : 0xd8cba8, { br: q, tile: 0x6b4438 });
+    sh(-56.2, 68.5, 8.2, 13, 3, 0xcdb489, { sides: "esn" }); sh(56.2, 68.5, 8.2, 13, 4, 0xb4c2c6, { sides: "wsn", tile: 0x6b4438 });
+    for (const [z, n, c, br] of [[10, 5, 0xc9bfa6, 0], [38, 4, 0x8a6454, 1], [64, 5, 0xb9c0ba, 0]]) for (const e of [-1, 1]) t.shell(e * 71, z + (e > 0 ? 3 : 0), 20, 26, { far: e > 0 ? "ens" : "wns", floors: n, bay: 3.2, roof: "gable", axis: 1, sides: "ewsn".replace(z === 64 ? "" : "s", ""), style: { slot: br ? L.BRICK : L.STUCCO, col: c, trim: 0xe6dfd0, tile: 0x55585c } });
     // Yard with the brewery vats, open to the street through a gate and over a low wall
     b.wall(-47.2, 14.3, -47.2, -8.9, .1, 1.15, { t: .34, slot: L.BRICK, col: 0x8a6454, inSlot: L.BRICK, inCol: 0x8a6454, inGlow: 0, bare: true, top: true, open: [{ at: 6, w: 7.6, y: 0, h: 9, kind: "hole" }, { at: 19, w: 2.6, y: 0, h: 9, kind: "hole" }] });
     // Garden beside the plaza, green and low
@@ -28,7 +28,7 @@ W.place("nord", t => {
     { const g = t.house(-23.4, 11.6, 8.4, 6.8, { floors: 1, h: 2.9, bay: 1.9, win: [1.6, 2, .3], use: "cafe", gone: .25, doors: { s: [[-1.6, 1.5]], n: [[1.6, 1.5]], e: [[0, 1.4]] }, parapet: .3, style: { slot: L.CONCRETE, col: 0x3f5a4c, trim: 0x33483e, frame: 0x33483e, inCol: 0xd0d4c4, floor: L.PAVER, floorCol: 0xa89c86, roofCol: 0x5e6e66, cap: false } }); }
     // Courts behind the houses
     t.yard(-18, 53.6, -4.6, 53.6, 2.3, L.BRICK, 0x8a6454, [[3, 2.4], [10, 2.2]]); t.yard(-4.5, 45.4, -4.5, 53.6, 2.3, L.BRICK, 0x8a6454, [[4, 2.4]]);
-    t.set(`truck -1.6 57.8 78; jersey -9 57 80; crate 6 62; sandbags 1.6 76 0 3.4; hoard -36.6 76.6 0 6.4 0x4a6250; hoard 47 76.6 0 5 0x8a5a3a; jersey -19.5 62 0; bins 19.7 60.5; dumpster 19.7 74.5
+    t.set(`truck -1.6 57.8 78; jersey -9 57 80; crate 6 62; sandbags 1.6 76 0 3.4; hoard -36.6 76.6 0 6.4 0x4a6250; hoard 36 76.6 0 5 0x8a5a3a; jersey -19.5 62 0; bins 19.7 60.5; dumpster 19.7 74.5
       bus -43.6 -2.4 20 ${q ? "0x2f6a8c" : "0xb8402e"}; car -36.6 20.6 88 0x47605a; crate -46 31.4 10; crate -45 31.9 40; sandbags -45.6 38 0 2.4; truck -46 47 180 0x9fa8a4 0x7c2f2a; barrel -38.8 34; sandbags -39.2 53.6 0 2.2; pallets -33.6 19.4 12; drum -45.7 14.8 80; bins -46.4 38 90; hedge -29.8 6.4 90 4; hedge -26 4.6 0 6; kiosk -17.8 17 90; hoard -19.4 23.1 90 5.2; hoard -30 26 90 4.6 0x8a5a3a; hoard 13 27.2 90 5 0x4a6250; hoard 27.6 22.4 90 4.6;
       hoard -30 58.6 90 5.6; hoard -13.4 64 90 1.6 0x8a5a3a; hoard 17.4 57 90 6 0x4a6250; hoard 33.2 60 90 4.4 0x8a5a3a; hoard -47.6 57.5 90 4; hoard 47.8 58.6 90 4;
       hedge -24.6 18.9 0 4 2.1; hedge -17.2 7 90 5 2.1; hedge -30 15.6 90 4 2.1; hoard -46 31.4 0 2.2; planter -34.6 16 90; planter -33.8 7 90;   bin 0 0
@@ -45,7 +45,7 @@ W.place("nord", t => {
     t.zebra(-42, 29.4, 6); t.zebra(0, 29.2, 6.4); t.zebra(42, 29.4, 6); t.zebra(0, 53.6, 6.4); t.drain(-39.6, 20.4); t.drain(2.6, 34); t.drain(44.4, 35);
     b.wire(-20.7, 5.6, 34, -18.3, 5.4, 34, .1); b.wire(-38.2, 6, 33, -47, 5.6, 34, .5); b.wire(37.6, 6, 47, 47.2, 5.8, 46, .5); b.wire(-4.3, 5.8, 40, 3.2, 5.8, 42, .4);
     t.grove([[-33.5, 6, .8], [-24, 17.6, .8], [-18, 9, .7], [10.6, 17, .8], [-11.4, 15, .8], [16.5, 32.4, .7], [-46, 97], [40, 97.5], [-70, 88], [70, 86], [-76, 94], [76, 95], [12, 97, .9], [-14, 97, .9]]);
-    t.stripes(0, 62, 98); t.stripes(-42, 62, 98); t.stripes(42, 62, 98);
+    t.stripes(0, 62, 98); t.stripes(-46.8, 62, 98); t.stripes(46.8, 62, 98);
   });
   // The monument: tall enough to end the view down the middle street, and worth circling
   const b = t.b, M = new W.Kit(); M.box(0, .3, 0, 6.4, .6, 6.4, L.STONEWALL, 0xb4ab9a, { bevel: .06 }).box(0, 1.55, 0, 3.6, 1.95, 3.6, L.STONEWALL, 0xbdb4a3, { bevel: .05 }).box(0, 2.62, 0, 4.1, .22, 4.1, L.CONCRETE, 0xc9c1b0, { bevel: .05 }).lathe([[1.25, 2.73], [1.05, 3.1], [.72, 3.3], [.6, 7.6], [.85, 7.9], [.85, 8.1], [0, 8.2]], L.STONEWALL, 0xc4bbaa, { n: 14 }).ball(0, 8.7, 0, .55, L.METAL, 0xb89a50, { n: 12, m: 8 }); for (const a of [0, 1, 2, 3]) M.at(0, 0, 0, 0, a * PI / 2, 0).box(0, 1.6, 1.82, 1.9, .9, .05, L.METAL, 0x7a6a40, { metal: .5 }).pop();
