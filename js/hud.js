@@ -50,3 +50,5 @@ W.hud = (() => {
   const again = () => { if (S.mode === "play" && !S.paused && me.dead && S.t > me.back && !W.war.over) { W.war.deploy(); W.lock(); } }; addEventListener("mousedown", again); W.on("key", k => { if (k === "Space") again(); });
   return { say, big, offer, hex };
 })();
+// P shows how fast the picture runs: frames a second, the slowest frame of the last second, and sharpness.
+(() => { const e = document.createElement("div"); e.id = "rate"; document.getElementById("hud").append(e); let on = false, n = 0, worst = 0, at = 0, was = 0; W.on("key", k => { if (k === "KeyP" && W.S.mode === "play") { on = !on; e.textContent = ""; } }); W.frame(99, "rate", () => { const t = performance.now(), d = t - was; was = t; if (!on) return; n++; worst = Math.max(worst, d); if (t - at > 1000) { e.textContent = `${Math.round(n * 1000 / (t - at))} fps · slowest ${Math.round(worst)} ms · sharpness ${Math.round(100 * W.renderer.getPixelRatio() / (devicePixelRatio || 1))}%`; n = 0; worst = 0; at = t; } }); })();
