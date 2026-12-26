@@ -176,6 +176,9 @@ def kit(m,kind):
         pad(m,'pack',(0,y0+.235,0),(0,0,-1),.34,.44,0,.15,m.named('plateB'),'SILK',PACK,bone='chest',**g,nx=8,ny=8,r=.32); P0=m.named('pack')
         pad(m,'panel',(0,y0+.25,0),(0,0,-1),.19,.19,.012,.010,P0,'SILK',15,0xe6e4da,bone='chest',**g,nx=4,ny=4,r=.2,flat=1)
         for a,b in((.13,.042),(.042,.13)): pad(m,'mark',(0,y0+.25,0),(0,0,-1),a,b,.003,.005,m.named('panel'),'SILK',15,0x2c8f5c,bone='chest',**g,nx=3,ny=3,r=.08,flat=1)
+        zp=min(q['P'][:,2].min() for q in P0)  # proud of the bulging pack
+        for q in m.pieces:
+            if q['grp']==kind and q['name'] in('panel','mark'): z=q['P'][:,2]; f=z<(z.min()+z.max())/2 if q['name']=='panel' else z<9; q['P'][f,2]=zp-(.008 if q['name']=='panel' else .013)-(0 if q['name']=='panel' else (z[f]>z.min()+.004)*-.006)
         q=P0[-1]['P']; bar(m,'roll',[-.17,q[:,1].max()+.045,q[:,2].mean()-.02],[.17,q[:,1].max()+.045,q[:,2].mean()-.02],.052,'SILK',GEAR,'chest',**g,n=9)
         a=m.j('armL');d=m.j('foreL')-a; band(m,'armL',0,0xffffff,.50,.78,.004,'armband',ref=['shirt'],rows=3,n=16); p=m.pieces[-1]; p.update(W=m.one(len(p['P']),'armL'),pal=15,color=0xe6e4da,layer='SILK',prio=1,**g)
 def radio(m,x,grp):
