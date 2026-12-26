@@ -42,3 +42,13 @@ All logic together under 5 ms per frame on this workspace. One directional light
 ## Testing
 
 `node /home/claude/work/ws.cjs <folder> <scenario.js> <outprefix> [w h]` through `/home/claude/work/one.sh <seconds> ...` (two shared browser slots). A scenario gets `(p, save, out)`; the page has `go(n, ms)`, `quiet(n, ms)` (no drawing) and `save(name)` writes a picture. Look at your pictures and fix what looks wrong before calling anything done.
+
+## What the game is now
+
+- Three towns are offered in the menu: nord, sahra, jade. The other places exist in code but are not offered or polished.
+- Feel comes first: movement, recoil, hits, sound. Judge motion from strips of frames, never one still.
+- `js/bomb.js` holds the bomb mode and the over-the-shoulder view for those who are out. `W.war.single()` is true for modes with one life per round.
+- Controls follow CS:GO: 1 main, 2 pistol, 3 knife, 4 grenades, E use, G drop, F inspect, Q last, Shift quiet walk (a setting makes it sprint), Ctrl or C crouch.
+- Blue is friend, red is enemy, everywhere: arm bands, markers, map, names.
+- Sounds: own guns go through the `gun` bus with a soft clip, hits and reloads through `ui`. No jingles, no echo.
+- three r160 warns on `updateRange`; use `clearUpdateRanges` and `addUpdateRange`, a warning per frame costs real time.
