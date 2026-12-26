@@ -1,4 +1,4 @@
-# Working on Warlord
+# Working on Front
 
 An offline first-person shooter in Three.js r160. Five nations on one island fight for ground. It opens by double-clicking `index.html`: no server, no build step, no network. It must run smoothly on a small laptop chip (Intel UHD 620, 1280x720) and still look and feel good. Evermere, the older game, is a separate project: take assets from it, never change it.
 
