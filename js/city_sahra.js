@@ -29,7 +29,7 @@ W.place("sahra", t => {
     b.outstair({ k: "s", at: 7.5, dir: -1, H: 3.52, col: 0xc7a878, slot: Y }, 0, 12.9, {}); plank(17.6, 11.4, 12.4, 11.4, 3.4);
     // Palm garden behind mud walls
     t.yard(-31, 20, -16.4, 20, 2.2, L.MUDBRICK, 0xc09765, [[3, 2.2], [10.6, 2.4]], 0, false); t.yard(-31, 2.4, -31, 20, 2.2, L.MUDBRICK, 0xc09765, [[4, 2.4], [13, 2.2]], 0); t.yard(-47.2, 14.3, -47.2, -8.9, 2.1, L.MUDBRICK, 0xc09765, [[6, 7.4], [19, 2.6]], 0);
-    { const M = new W.Kit(); M.lathe([[1.5, 0], [1.5, .85], [1.15, .85], [1.15, .3]], L.STONEWALL, 0xc8ac7c, { n: 10 }).lathe([[1.2, .4], [0, .4]], L.GLASS, 0x2a4a4e, { n: 10 }); b.put(M, -24.4, K, 12, 0, 0); b.solid(-24.4, K, 12, 2.6, .85, 2.6, L.STONEWALL); for (const e of [-1, 1]) b.box(-24.4 + e * 1.3, K, 12, .16, 2.6, .16, L.TIMBER, 0x6b5136, { skip: "b" }); b.box(-24.4, K + 2.5, 12, 3, .16, .16, L.TIMBER, 0x6b5136, { solid: false });
+    { const M = new W.Kit(); M.lathe([[1.5, 0], [1.5, .85], [1.15, .85], [1.15, .3]], L.STONEWALL, 0xc8ac7c, { n: 10 }).lathe([[1.2, .4], [0, .4]], L.METAL, 0x6a9a9c, { n: 10, metal: .75 }); b.put(M, -24.4, K, 12, 0, 0); b.solid(-24.4, K, 12, 2.6, .85, 2.6, L.STONEWALL); for (const e of [-1, 1]) b.box(-24.4 + e * 1.3, K, 12, .16, 2.6, .16, L.TIMBER, 0x6b5136, { skip: "b" }); b.box(-24.4, K + 2.5, 12, 3, .16, .16, L.TIMBER, 0x6b5136, { solid: false });
       const wt = t.at(-19.4, 6.4); wt.box(0, 0, 0, 2.8, 8.4, 2.8, L.MUDBRICK, 0xc39a69, { skip: "b" }); for (const e of [-1, 1]) for (const f of [-1, 1]) wt.box(e * 1.2, 8.4, f * 1.2, .4, 2.2, .4, L.MUDBRICK, 0xc39a69, { solid: false }); wt.box(0, 8.4, 0, .3, 2.2, 2.2, L.MUDBRICK, 0xa98253, { solid: false }); wt.box(0, 10.6, 0, 3.1, .3, 3.1, L.MUDBRICK, 0xc39a69, { solid: false }); }
     // The souk: cloth from wall to wall
     let i = q; for (const z of [31.4, 36, 40.6, 45.2, 49.8]) { b.cloth(0, 0, z, 0, 13.4, 3.9, 4.3 + (i % 2) * .2, [0xb8503a, 0x3f7a80, 0xd09a3c, 0x8a4a5c][i % 4], .7); i++; } b.cloth(-24, 0, 6.6, 0, 7, 4, 3, 0x3f7a80, .4); b.cloth(-54, 0, 6.4, PI / 2, 8, 5, 3.2, 0xb8503a, .5); for (const [x, z] of [[-27.4, 4.8], [-27.4, 8.4], [-51.6, 2.6], [-51.6, 10.2], [-56.4, 2.6], [-56.4, 10.2]]) b.post(x, K, z, 0, x < -40 ? 3.2 : 3);
@@ -52,7 +52,7 @@ W.place("sahra", t => {
     t.grove([[-28.6, 11.6, .85], [-21.6, 16.4, .8], [-27.8, 16.4, .7], [-14, 14.4, .8], [13.8, 14.8, .8], [-57.4, -7, .8], [-34.4, 11.6, .8], [-46, 97], [40, 97.5], [-70, 88], [70, 86], [-76, 94], [76, 95], [12, 97, .9], [-14, 97, .9]]);
     t.stripes(-46.8, 62, 75); t.stripes(46.8, 62, 75);
   });
-  const b = t.b, M = new W.Kit(); M.lathe([[1.9, 0], [1.9, .8], [1.55, .8], [1.55, .4]], L.TILE, 0x3f8a92, { n: 8 }).lathe([[1.6, .6], [0, .6]], L.GLASS, 0x35707a, { n: 8 }).lathe([[.5, .4], [.4, 2.2], [1.1, 2.5], [1.1, 2.65], [0, 2.6]], L.STUCCO, 0xe6d6b4, { n: 8 }); b.put(M, 0, K, 0, PI / 8, 0); b.solid(0, K, 0, 3.4, .8, 3.4, L.STONEWALL); b.solid(0, K, 0, 1, 2.6, 1, L.STUCCO);
+  const b = t.b, M = new W.Kit(); M.lathe([[1.9, 0], [1.9, .8], [1.55, .8], [1.55, .4]], L.TILE, 0x3f8a92, { n: 8 }).lathe([[1.6, .6], [0, .6]], L.METAL, 0x6a9a9c, { n: 8, metal: .75 }).lathe([[.5, .4], [.4, 2.2], [1.1, 2.5], [1.1, 2.65], [0, 2.6]], L.STUCCO, 0xe6d6b4, { n: 8 }); b.put(M, 0, K, 0, PI / 8, 0); b.solid(0, K, 0, 3.4, .8, 3.4, L.STONEWALL); b.solid(0, K, 0, 1, 2.6, 1, L.STUCCO);
   t.flag("Potters' Yard", -53, 2.6, K); t.flag("Arcade Court", 3.6, 0, K); t.flag("Glass Quarter", 53, -2.6, K);
   t.row(0, 88, -50, 50, 16); t.row(1, -88, -50, 50, 16);
 });
