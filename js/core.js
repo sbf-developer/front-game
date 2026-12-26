@@ -11,7 +11,7 @@ Object.assign(W, (() => {
   // Events
   const heard = {}, on = (n, f) => (heard[n] ??= []).push(f), emit = (n, ...a) => { for (const f of heard[n] || []) f(...a); };
   // Settings survive a restart
-  const prefs = { sense: 1, fov: 78, volume: .8, quality: 1, invert: false, name: "Player" }; try { Object.assign(prefs, JSON.parse(localStorage.getItem("front") || "{}")); } catch { }
+  const prefs = { sense: 1, fov: 78, volume: .8, quality: 1, invert: false, shift: "walk", spots: true, full: true, name: "Player" }; try { Object.assign(prefs, JSON.parse(localStorage.getItem("front") || "{}")); } catch { }
   const save = () => { try { localStorage.setItem("front", JSON.stringify(prefs)); } catch { } };
   // Systems register a frame function with a place in the order.
   const steps = [], frame = (order, name, f) => { steps.push({ order, name, f, ms: 0 }); steps.sort((a, b) => a.order - b.order); };
