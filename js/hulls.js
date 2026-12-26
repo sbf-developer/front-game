@@ -127,7 +127,7 @@ W.hulls = (() => {
   // Rounded cross section: superellipse, flat enough below to sit on.
   const oval = (w, h, y, e = 2.6, low = 0) => (u) => { const q = u * tau, c = cos(q), s = sin(q), k = p => Math.sign(p) * abs(p) ** (2 / e); return [w * k(c), y + (s < 0 ? h - low : h) * k(s)]; };
   const skin = (k, S, n, layer, col, o = {}) => { const m = S.length - 1; k.grid((u, v) => { const [z, f] = S[Math.round(v * m)], p = f(u); return [p[0], p[1], z]; }, n, m, layer, col, { wrap: true, ...o }); return k; };
-  function heli(id, far) {
+  function copter(id, far) {
     const a = army[id], C = L.CAMO, P = L.PAINT, B = new Kit(), rot = new Kit(), tail = new Kit(), gL = new Kit(), gR = new Kit(), panes = new Kit(), n = far ? 10 : 24, light = id === "savan" || id === "jade";
     const top = 2.55, S = [[-3.55, oval(.12, .10, 1.05)], [-3.45, oval(.42, .32, 1.12)], [-3.1, oval(.74, .55, 1.25)], [-2.55, oval(.98, .80, 1.42)], [-1.9, oval(1.12, .98, 1.55)], [-1.35, oval(1.16, 1.05, 1.60)]], S2 = [[1.75, oval(1.16, 1.05, 1.60)], [2.4, oval(1.02, .92, 1.72)], [3.2, oval(.62, .58, 1.98)], [4.2, oval(.36, .36, 2.12)], [6.0, oval(.27, .28, 2.25)], [7.9, oval(.19, .20, 2.42)], [8.05, oval(.02, .02, 2.44)]];
     // nose: painted below the sill, glass above
@@ -203,7 +203,7 @@ W.hulls = (() => {
     top.lathe([[.45, -.35], [.42, .1], [.42, .1], [.12, .14], [.09, .55]], P, D, { n: far ? 8 : 16 }); for (const s of [-1, 1]) top.face([[s * .12, .35, -.32], [s * .55, .35, -.18], [s * .52, 1.05, -.18], [s * .12, 1.10, -.32]], P, G); machineGun(gun, far); aft.lathe([[.2, -.75], [.08, -.65], [.07, 0]], L.METAL, IRON, { n: 8 }); machineGun(agun, far);
     return { parts: [{ k: B }, { k: top, at: [0, 1.62, -3.75], name: "turret" }, { k: gun, at: [0, .68, -.15], up: 1, name: "gun" }, { k: aft, at: [0, 1.35, 3.4], name: "turret2" }, { k: agun, at: [0, .08, 0], up: 3, name: "gun2" }] };
   }
-  const makers = { jeep, tank, heli, jet, boat }, store = new Map();
+  const makers = { jeep, tank, copter, jet, boat }, store = new Map();
   // Parts to one packed geometry; every vertex carries the number of its part.
   function bake(M, sleek, spread = .36) {
     const all = new Kit(), own = []; M.parts.forEach((p, i) => { const n = all.p.length / 3; all.add(p.k); for (let j = n; j < all.p.length / 3; j++) own.push(i); }); const n = own.length; for (let i = 0; i < n; i++) { if (all.a[i * 4] === L.CAMO) { all.u[i * 2] *= spread; all.u[i * 2 + 1] *= spread; } if (sleek && all.a[i * 4] === L.PAINT) all.a[i * 4] = L.METAL; if (all.a[i * 4] === L.GLASS) { all.u[i * 2] = .125; all.u[i * 2 + 1] = 0; } } // one clear spot of the pane layer
@@ -211,7 +211,7 @@ W.hulls = (() => {
   }
   // Undersides and hollows see less sky.
   function shade(M, floor) { const k = M.parts[0].k; for (let i = 0; i < k.p.length / 3; i++) { const y = k.p[i * 3 + 1], ny = k.n[i * 3 + 1]; k.c[i * 4 + 3] = min(1, max(.25, .55 + (y - floor[0]) / (floor[1] - floor[0]) * .5)) * (ny < -.4 ? .6 : 1); } }
-  const base = { jeep: [.3, 1.3], tank: [.2, 1.2], heli: [.4, 1.6], jet: [1, 2], boat: [-.3, .8] };
+  const base = { jeep: [.3, 1.3], tank: [.2, 1.2], copter: [.4, 1.6], jet: [1, 2], boat: [-.3, .8] };
   function model(kind, nation) {
     const key = kind + nation; let m = store.get(key); if (m) return m; const near = makers[kind](nation, false), far = makers[kind](nation, true); for (const q of [near, far]) shade(q, base[kind]); m = { near: bake(near, kind === "jet" || kind === "boat"), far: bake(far, kind === "jet" || kind === "boat"), parts: near.parts.map(({ k, ...r }) => r), farParts: far.parts.map(({ k, ...r }) => r) };
     // the burnt version: same shape, soot and rust
