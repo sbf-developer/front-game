@@ -17,9 +17,9 @@ Object.assign(W, (() => {
   const blank = new T.DataArrayTexture(new Uint8Array(4 * 32).fill(140), 1, 1, 32); blank.needsUpdate = true; U.sheet.value = blank;
   // Light of the day: named moods, picked per battle.
   const moods = {
-    day: { at: [.45, .78, .30], sun: 0xfff1dc, power: 3.3, top: 0x2f6fb8, low: 0xb9d3e6, ground: 0x8a7f6c, amb: 1.25, fog: .00095, exp: 1.0 },
-    gold: { at: [.80, .34, .28], sun: 0xffc98a, power: 3.6, top: 0x3a68a6, low: 0xf0cfa6, ground: 0x86705a, amb: 1.05, fog: .0012, exp: 1.02 },
-    haze: { at: [.35, .70, -.45], sun: 0xfff0cf, power: 2.9, top: 0x6f93b4, low: 0xe2d6bd, ground: 0x9c8a68, amb: 1.35, fog: .0017, exp: 1.0 },
+    day: { at: [.45, .78, .30], sun: 0xfff1dc, power: 3.3, top: 0x2f6fb8, low: 0xb9d3e6, ground: 0x9a9080, amb: 1.6, fog: .00095, exp: 1.0 },
+    gold: { at: [.80, .34, .28], sun: 0xffc98a, power: 3.6, top: 0x3a68a6, low: 0xf0cfa6, ground: 0x98816a, amb: 1.4, fog: .0012, exp: 1.02 },
+    haze: { at: [.35, .70, -.45], sun: 0xfff0cf, power: 2.9, top: 0x6f93b4, low: 0xe2d6bd, ground: 0xa8967a, amb: 1.65, fog: .0017, exp: 1.0 },
     storm: { at: [-.4, .62, .4], sun: 0xe4ecf4, power: 1.5, top: 0x66727e, low: 0xaab4bb, ground: 0x6c6c68, amb: 1.6, fog: .0024, exp: 1.02 }
   };
   let mood = moods.day; function light(name) { mood = moods[name] || moods.day; const d = U.sunDir.value.set(...mood.at).normalize(); sun.color.set(mood.sun); sun.intensity = mood.power; hemi.color.set(mood.top).lerp(new T.Color(mood.low), .55); hemi.groundColor.set(mood.ground); hemi.intensity = mood.amb; scene.fog.color.set(mood.low); scene.fog.density = mood.fog; U.skyTop.value.set(mood.top); U.skyLow.value.set(mood.low); U.sunTint.value.set(mood.sun).multiplyScalar(mood.power / 3.3); U.dusk.value = clamp(1 - d.y * 1.6); renderer.toneMappingExposure = mood.exp; W.S.mood = name; }
