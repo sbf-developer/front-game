@@ -1,7 +1,7 @@
 // Nordmark: rendered townhouses under tiled roofs, brick corners, a glass office by the plaza.
 W.place("nord", t => {
-  const { L, PI } = W, b = t.b, A = L.ASPHALT, P = L.PAVER, road = 0x5c5b59, walk = 0xa39e94;
-  t.paint([[-7, -7, 7, 7, P, 0x8c8378, .14], [-24, -24, 24, 24, P, 0xb3a996], [-64, -112, -53, 112, A, road], [53, -112, 64, 112, A, road], [-6, -112, 6, 112, A, road], [-112, -62, 112, -52, A, road], [-112, 52, 112, 62, A, road], [-112, -112, 112, -95, A, 0x656360], [-112, 95, 112, 112, A, 0x656360], [-112, -112, 112, 112, P, walk]]);
+  const { L, PI } = W, b = t.b, A = L.ASPHALT, P = L.PAVER, road = 0x77756f, walk = 0xa39e94;
+  t.paint([[-7, -7, 7, 7, P, 0x8c8378, .14], [-24, -24, 24, 24, P, 0xb3a996], [-64, -112, -53, 112, A, road], [53, -112, 64, 112, A, road], [-6, -112, 6, 112, A, road], [-112, -62, 112, -52, A, road], [-112, 52, 112, 62, A, road], [-112, -112, 112, -95, A, 0x7b7973], [-112, 95, 112, 112, A, 0x7b7973], [-112, -112, 112, 112, P, walk]]);
   t.stripes(-58.5, -108, 108); t.stripes(58.5, -108, 108); t.stripes(0, -94, -28); t.stripes(0, 28, 94); t.stripes(-57, -108, 108, 1); t.stripes(57, -108, 108, 1);
   const render = (col, tile = 0x86523f, x) => ({ slot: L.STUCCO, col, base: L.STONEWALL, baseCol: 0x9a9284, trim: 0xece6d8, tile, band: true, frame: 0xe8e4da, ...x }), brick = (col = 0x8a5f50, tile = 0x4e5054, x) => ({ slot: L.BRICK, col, trim: 0xd8cfbe, tile, lintel: true, band: true, frame: 0xe4dfd2, ...x });
   const std = { bay: 3.3, win: [1.15, 1.55, .9] };
