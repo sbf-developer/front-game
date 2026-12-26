@@ -11,7 +11,7 @@ Object.assign(W, (() => {
     float s00=texture2DCompare(shadowMap,bs,shadowCoord.z),s10=texture2DCompare(shadowMap,bs+vec2(px.x,0.),shadowCoord.z),s01=texture2DCompare(shadowMap,bs+vec2(0.,px.y),shadowCoord.z),s11=texture2DCompare(shadowMap,bs+px,shadowCoord.z);
     vec2 rim=abs(shadowCoord.xy-.5)*2.;shadow=mix(mix(mix(s00,s10,fr.x),mix(s01,s11,fr.x),fr.y),1.,smoothstep(.86,.98,max(rim.x,rim.y)));`);
   // A light grade after the tone curve: a little more colour, a firmer middle, warm lights and cool shade.
-  T.ShaderChunk.tonemapping_fragment = T.ShaderChunk.tonemapping_fragment.replace("#endif", "{vec3 g=clamp(gl_FragColor.rgb,0.,1.);float l=dot(g,vec3(.2126,.7152,.0722));g=mix(vec3(l),g,1.07);vec3 s=sqrt(max(g,0.));s=mix(s,s*s*(3.-2.*s),.34);g=s*s;gl_FragColor.rgb=max(vec3(0.),g*mix(vec3(.96,.99,1.05),vec3(1.01,1.,.985),smoothstep(.0,.55,l)));}\n#endif");
+  T.ShaderChunk.tonemapping_fragment = T.ShaderChunk.tonemapping_fragment.replace("#endif", "{vec3 g=clamp(gl_FragColor.rgb,0.,1.);float l=dot(g,vec3(.2126,.7152,.0722));g=mix(vec3(l),g,1.07);vec3 s=sqrt(max(g,0.));s=mix(s,s*s*(3.-2.*s),.20);g=s*s;gl_FragColor.rgb=max(vec3(0.),g*mix(vec3(.96,.99,1.05),vec3(1.01,1.,.985),smoothstep(.0,.55,l)));}\n#endif");
   const sun = new T.DirectionalLight(0xffffff, 3), hemi = new T.HemisphereLight(0xffffff, 0x888888, 1); sun.castShadow = true; scene.add(sun, sun.target, hemi);
   const size = small ? 1280 : 2048, reach = small ? 44 : 58; sun.shadow.mapSize.set(size, size); Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 260 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .05;
   scene.fog = new T.FogExp2(0xbfd0dc, .0011);
