@@ -1,7 +1,7 @@
 // Buildings. W.batch gathers static pieces by 64 m chunk and three levels of detail, W.Build
 // lays walls, floors, stairs and props in a turned frame and gives each the solid it looks like.
 Object.assign(W, (() => {
-  const { floor, min, max, abs, hypot, sin, cos, PI, L, span, V, hash, mix } = W, SIZE = 64;
+  const { floor, min, max, abs, hypot, sin, cos, PI, L, span, V, hash, mix } = W, SIZE = 48;
   const TAGS = "lrbtkf", hexes = new Map(), tone = new T.Color();
   const bytes = c => { let b = hexes.get(c); if (!b) { tone.set(c); hexes.set(c, b = [tone.r, tone.g, tone.b].map(v => Math.round(Math.sqrt(v) * 255))); } return b; };
   // Growable packed arrays, the same 32 byte vertex the kit makes.
@@ -20,7 +20,7 @@ Object.assign(W, (() => {
     // Turn everything gathered so far into meshes. d: 0 always, 1 middle, 2 near, 3 glass.
     finish() { for (const c of chunks.values()) c.bins.forEach((b, d) => { if (!b.n || c.mesh[d]) return; const m = new T.Mesh(b.geometry(), d === 3 ? W.glassMat : W.solidMat); m.castShadow = d < 1; m.receiveShadow = d < 3; m.matrixAutoUpdate = false; m.renderOrder = d === 3 ? 4 : 0; m.userData.bin = b; b.mesh = m; b.p = b.nr = b.c = b.a = b.u = b.ix = null; c.mesh[d] = m; group.add(m); }); look(true); }
   };
-  let next = 0; function look(now) { if (!now && --next > 0) return; next = 6; const p = W.cam.position, q = W.pace.detail; for (const c of chunks.values()) { const d = hypot(max(0, abs(p.x - (c.a + .5) * SIZE) - SIZE / 2), max(0, abs(p.z - (c.b + .5) * SIZE) - SIZE / 2)), h = abs(p.y - 20) * .5, r = d + max(0, h - 20); const m = c.mesh; if (m[0]) m[0].visible = r < 620; if (m[1]) m[1].visible = r < 64 * q; if (m[2]) m[2].visible = r < 20 * q; if (m[3]) m[3].visible = r < 130 * q; } }
+  let next = 0; function look(now) { if (!now && --next > 0) return; next = 6; const p = W.cam.position, q = W.pace.detail; for (const c of chunks.values()) { const d = hypot(max(0, abs(p.x - (c.a + .5) * SIZE) - SIZE / 2), max(0, abs(p.z - (c.b + .5) * SIZE) - SIZE / 2)), h = abs(p.y - 20) * .5, r = d + max(0, h - 20); const m = c.mesh; if (m[0]) m[0].visible = r < 620; if (m[1]) m[1].visible = r < 38 * q; if (m[2]) m[2].visible = r < 14 * q; if (m[3]) m[3].visible = r < 130 * q; } }
   W.frame(61, "city", () => look());
 
   const OUT = { shade: 1 };
@@ -60,7 +60,7 @@ Object.assign(W, (() => {
     // Wall from (x0,z0) to (x1,z1) standing on y, h high. Outside is on the left of its back: walking +x, outside is +z.
     // open: [{at, w, y, h, kind: door|window|hole|shop, arch}] with at measured from the start to the middle.
     wall(x0, z0, x1, z1, y, h, o = {}) {
-      const dx = x1 - x0, dz = z1 - z0, len = hypot(dx, dz), ux = dx / len, uz = dz / len, yaw = Math.atan2(-uz, ux), t = o.t ?? .25, slot = o.slot ?? L.STUCCO, col = o.col ?? 0xd8d0c0, d = o.d || 0, inK = o.inK ?? .92, low = o.low ?? .72, high = o.high ?? .97, face = { k: { slot: o.inSlot ?? L.STUCCO, col: o.inCol ?? 0xcfc8ba, k: inK, glow: o.inGlow ?? .045 } }, trim = o.trim ?? col;
+      const dx = x1 - x0, dz = z1 - z0, len = hypot(dx, dz), ux = dx / len, uz = dz / len, yaw = Math.atan2(-uz, ux), t = o.t ?? .25, slot = o.slot ?? L.STUCCO, col = o.col ?? 0xd8d0c0, d = o.d || 0, inK = o.inK ?? .92, low = o.low ?? .72, high = o.high ?? .97, face = { k: { slot: o.inSlot ?? L.STUCCO, col: o.inCol ?? 0xcfc8ba, k: inK, glow: o.inGlow ?? .12 } }, trim = o.trim ?? col; if (o.face2) face.f = { col, glow: o.face2 };
       const sh = v => mix(low, high, min(1, max(0, v / min(h, 2.4)))), piece = (a, b, v0, v1, skip) => { if (b - a < .02 || v1 - v0 < .02) return; const m = (a + b) / 2; this.box(x0 + ux * m, y + v0, z0 + uz * m, b - a, v1 - v0, t, slot, col, { yaw, face, d, skip, shade: [sh(v0), sh(v1)], turn: o.turn }); };
       const list = (o.open || []).filter(q => q.at - q.w / 2 > .04 && q.at + q.w / 2 < len - .04).sort((a, b) => a.at - b.at); let u = 0;
       for (const q of list) { const a = q.at - q.w / 2, b = q.at + q.w / 2, v0 = q.y || 0, v1 = min(h, v0 + q.h); if (a < u) continue; piece(u, a, 0, h, "b" + (o.top ? "" : "t")); piece(a, b, 0, v0, "blr"); piece(a, b, v1, h, "lr" + (o.top ? "" : "t")); u = b; this.dress(x0 + ux * q.at, y + v0, z0 + uz * q.at, yaw, t, q, trim, o, slot, col, sh(v1)); }
@@ -74,6 +74,8 @@ Object.assign(W, (() => {
       if (kind === "door") { if (!bare) { const j = .09; bar(-w / 2 + j / 2, 0, 0, j, h, t + .06, L.TIMBER, frame, 1, "b"); bar(w / 2 - j / 2, 0, 0, j, h, t + .06, L.TIMBER, frame, 1, "b"); if (!q.arch) bar(0, h - j, 0, w, j, t + .06, L.TIMBER, frame, 1, "lr"); } }
       else if (kind !== "hole") {
         const g = .05, n = q.bars ?? max(1, Math.round(w / 1.15)), hh = q.arch ? h - min(w / 2, h * .5) * .55 : h; bar(0, 0, 0, w, g, .07, L.TIMBER, frame, 1, "lr"); bar(0, hh - g, 0, w, g, .07, L.TIMBER, frame, 1, "lr"); for (let i = 0; i <= n; i++) bar(mix(-w / 2 + g / 2, w / 2 - g / 2, i / n), 0, 0, g, hh, .07, L.TIMBER, frame, i && i < n ? 2 : 1, "tb"); const [X, Z] = at(0, 0); if (!q.open) this.pane(X, y + g, Z, w - .04, hh - g * 2, yaw);
+        // Curtains or a half-drawn blind behind the glass
+        const r = hash(X * 13 + y * 3, Z * 7); if (kind === "window" && !bare && !q.arch && r > .3) { const P = (a, v) => { const [X, Z] = at(a, -t / 2 - .02); return [X, y + v, Z]; }, cl = [0xe6dfd0, 0xb9584a, 0x5f7f8c, 0xcdb27c][floor(r * 47) % 4], cloth = (a, b, v, u) => this.face([P(a, v), P(b, v), P(b, u), P(a, u)], L.SAIL, cl, { d: 1, shade: .85, glow: .08 }); if (r > .75) cloth(-w / 2, w / 2, h * .62, h + .04); else for (const e of [-1, 1]) cloth(e > 0 ? w * .34 : -w * .62, e > 0 ? w * .62 : -w * .34, -.1, h + .06); }
         if (kind === "window" && !bare) { bar(0, -.09, t / 2 + .05, w + .24, .09, .16, o.sillSlot ?? L.CONCRETE, trim, 1, "k"); if (o.lintel) bar(0, h, t / 2 + .02, w + .3, .16, .07, o.sillSlot ?? L.CONCRETE, trim, 1, "k"); }
       }
       if (o.shutters !== undefined && kind === "window") for (const e of [-1, 1]) bar(e * (w * .75 + .02), .0, t / 2 + .03, w / 2 - .04, h, .045, L.PLANK, o.shutters, 1, "k");
