@@ -22,3 +22,4 @@
 #white{inset:0;background:#fbfcff;opacity:0}
 #top{background:rgba(12,15,17,.42);padding:3px 14px 20px}#goal{top:74px}#goal:not(:empty){width:max-content;max-width:90vw;left:50%;right:auto;transform:translateX(-50%);background:rgba(12,15,17,.42);padding:2px 12px}#cap{top:112px}
 #rate{left:20px;top:14px;font-size:13px}
+body.playing,body.playing *{cursor:none!important}
