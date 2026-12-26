@@ -47,7 +47,8 @@ W.bomb = (() => {
   function nextRound(n) { if (!swapped && n > HALF) { swapped = true; B.attackers = 1 - B.attackers; W.emit("bomb", "swap"); } }
   // One sentence that always says what to do now.
   function goal() { const atk = me.team === B.attackers, s = B.site?.letter; if (B.phase === "done") return ""; if (B.phase === "planted") return atk ? `Bomb is ticking at ${s}. Keep them away from it` : `Bomb at ${s}! Get there and hold E to defuse`; if (atk) return B.carrier === me ? siteAt(me, .5) ? "Hold E to plant the bomb" : "You carry the bomb. Bring it to A or B" : B.carrier ? `Protect ${B.carrier.name}, who carries the bomb` : "The bomb is on the ground. Pick it up"; return "Keep them from planting at A or B"; }
-  return Object.assign(B, { setup, round, stop, errand, begin, hold, can, tick, nextRound, goal, siteAt, WIN, get work() { return work; }, get target() { return target; } });
+  Object.defineProperties(B, { work: { get: () => work }, target: { get: () => target } });
+  return Object.assign(B, { setup, round, stop, errand, begin, hold, can, tick, nextRound, goal, siteAt, WIN });
 })();
 // When you are out for the round you look over the shoulder of somebody still in it.
 (() => {
