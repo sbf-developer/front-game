@@ -54,5 +54,5 @@ tick: () => buffer(.05, (t, n, lp) => (n() * .5 + Math.sin(6.283 * 1450 * t) * .
   W.frame(94, "engines", () => { if (ctx && W.vehicles && S.tick % 3 === 0) hum(S.mode === "play" && !S.paused ? W.vehicles.list : []); });
   const loud = { cannon: ["cannon", 1], hmg: ["support", .8], coax: ["rifle", .95], jetgun: ["support", 1.3], pod: ["rocket", 1.1], missile: ["rocket", .9] }; W.on("vehicle-fire", (v, gun, x, y, z, dx, dy, dz, by) => { const q = loud[gun] || loud.hmg; shot(q[0], x, y, z, by === W.me && gun !== "cannon", { rate: q[1] }); if (by) by.loud = S.t; W.fx.flash(x, y, z, dx, dy, dz, gun === "cannon" ? 5 : 1.8); if (gun === "cannon") W.fx.shake(by === W.me ? .55 : .25); });
   addEventListener("pointerdown", wake); addEventListener("keydown", wake);
-  return { play, shot, blast, foot, impact, hum, wake };
+  return { stunned: k => { stun = Math.max(stun, k * 1.5); }, play, shot, blast, foot, impact, hum, wake };
 })();
